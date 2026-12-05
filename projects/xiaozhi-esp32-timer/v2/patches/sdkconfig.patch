@@ -1,0 +1,256 @@
+diff --git "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\sdkconfig.bak" "b/E:\\xiaozhi\\xiaozhi-esp32-main\\sdkconfig"
+index 9fa8efd..70495c9 100644
+--- "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\sdkconfig.bak"
++++ "b/E:\\xiaozhi\\xiaozhi-esp32-main\\sdkconfig"
+@@ -1049,249 +1049,128 @@ CONFIG_LANGUAGE_ZH_CN=y
+ # CONFIG_LANGUAGE_SV_SE is not set
+ # default:
+ # CONFIG_LANGUAGE_SR_RS is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX0 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX2_4G is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX2_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3M_4G is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ATK_DNESP32S3M_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_BREAD_COMPACT_ML307 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_BREAD_COMPACT_NT26 is not set
+-# default:
+-CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI=y
+-# default:
++# CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI is not set
++CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_UXF=y
+ # CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_LCD is not set
+-# default:
+ # CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_CAM is not set
+-# default:
+ # CONFIG_BOARD_TYPE_CHD_ESP32S3_BOX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_CHD_ESP32S3_EYE is not set
+-# default:
+ # CONFIG_BOARD_TYPE_DF_S3_AI_CAM is not set
+-# default:
+ # CONFIG_BOARD_TYPE_DF_K10 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_DOIT_S3_AIBOX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_DU_CHATX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ELECTRON_BOT is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_BOX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_BOX_3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_BOX_LITE is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_KORVO_2_V3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_KORVO_2_V3_RNDIS is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_LCD_EV_BOARD is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP32_S3_LCD_EV_BOARD_2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP_VOCAT is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP_SPARKBOT is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ESP_SPOT_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_Freenove_ESP32S3_DISPLAY_2_8_LCD is not set
+-# default:
+ # CONFIG_BOARD_TYPE_GENJUTECH_S3_1_54TFT is not set
+-# default:
+ # CONFIG_BOARD_TYPE_GUITION_JC4827W543 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_HU_087 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_JIUCHUAN is not set
+-# default:
+ # CONFIG_BOARD_TYPE_KEVIN_BOX_2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_KEVIN_SP_V3_DEV is not set
+-# default:
+ # CONFIG_BOARD_TYPE_KEVIN_SP_V4_DEV is not set
+-# default:
+ # CONFIG_BOARD_TYPE_KEVIN_YUYING_313LCD is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LABPLUS_LEDONG_V2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LABPLUS_MPYTHON_V3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LC_S3_WIFI_1_54TFT is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LCDWIKI_ES3C35P is not set
+-# default:
+ # CONFIG_BOARD_TYPE_EDA_ROBOT_PRO is not set
+-# default:
+ # CONFIG_BOARD_TYPE_EDA_SUPER_BEAR is not set
+-# default:
+ # CONFIG_BOARD_TYPE_EDA_TV_PRO is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LICHUANG_DEV_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LILYGO_T_CIRCLE_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LILYGO_T_CIRCLE_S3_V11 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LILYGO_T_DISPLAY_S3_PRO_MVSRLORA is not set
+-# default:
+ # CONFIG_BOARD_TYPE_LILYGO_T_DISPLAY_S3_PRO_MVSRLORA_NO_BATTERY is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_ATOM_ECHOS3R is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_ATOM_S3_ECHO_BASE is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_BASE is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_PYRAMID is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_CAM_M12_ECHO_BASE is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_CARDPUTER_ADV is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_CORE_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_STICK_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_M5STACK_STOPWATCH is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MAGICLICK_S3_2P4 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MAGICLICK_S3_2P5 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MAZA_AI_ESP32_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MINSI_K08_DUAL is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MIXGO_NOVA is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MOVECALL_CUICAN_ESP32S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_MOVECALL_MOJI_ESP32S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_ABS_2_0 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_85TFT_ML307 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_85TFT_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_96OLED_ML307 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_96OLED_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_CUBE_1_54TFT_ML307 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_CUBE_1_54TFT_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XINGZHI_METAL_1_54_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_AI_VOX3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_OTTO_ROBOT is not set
+-# default:
+ # CONFIG_BOARD_TYPE_QUANDONG_S3_DEV is not set
+-# default:
+ # CONFIG_BOARD_TYPE_RYMCU_BIGSMART is not set
+-# default:
+ # CONFIG_BOARD_TYPE_SEEED_STUDIO_SENSECAP_WATCHER is not set
+-# default:
+ # CONFIG_BOARD_TYPE_SPOTPEAR_ESP32_S3_1_28_BOX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_SPOTPEAR_ESP32_S3_1_54_MUMA is not set
+-# default:
+ # CONFIG_BOARD_TYPE_TAIJI_PI_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v1 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_3_97 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_LCD_0_85 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_RGB_MATRIX is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_RLCD_4_2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_32 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_43C is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75C is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8_v2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_06 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_46 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_54 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_83 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85B is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85C is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49_V2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5B is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4B is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4_3C is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_7C is not set
+-# default:
+ # CONFIG_BOARD_TYPE_WK_ESP32S3_DEV is not set
+-# default:
+ # CONFIG_BOARD_TYPE_XORIGIN_AIPI_LITE is not set
+-# default:
+ # CONFIG_BOARD_TYPE_YUNLIAO_S3 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ZECTRIX_S3_EPAPER_4_2 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ZHENGCHEN_1_54TFT_ML307 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ZHENGCHEN_1_54TFT_WIFI is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ZHENGCHEN_CAM_ML307 is not set
+-# default:
+ # CONFIG_BOARD_TYPE_ZHENGCHEN_CAM is not set
+ # CONFIG_OLED_SSD1306_128X32 is not set
+ CONFIG_OLED_SSD1306_128X64=y

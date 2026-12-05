@@ -1,0 +1,31 @@
+warning: in the working copy of 'E:\xiaomi\xiaozhi-timer-patch\backup\main_application.cc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'E:\xiaozhi\xiaozhi-esp32-main\main\application.cc', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\main_application.cc" "b/E:\\xiaozhi\\xiaozhi-esp32-main\\main\\application.cc"
+index 31de205..d137537 100644
+--- "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\main_application.cc"
++++ "b/E:\\xiaozhi\\xiaozhi-esp32-main\\main\\application.cc"
+@@ -10,6 +10,9 @@
+ #include "settings.h"
+ #include "system_info.h"
+ #include "text_glyph_payload.h"
++#include "timer/timer_manager.h"
++#include "sensors/sensor_display.h"
++#include "sensors/sht3x_sensor.h"
+ #include "websocket_protocol.h"
+ 
+ #include <driver/gpio.h>
+@@ -106,6 +109,14 @@ void Application::Initialize() {
+     mcp_server.AddCommonTools();
+     mcp_server.AddUserOnlyTools();
+ 
++    // 计时 / 倒计时 / 闹钟：注册 MCP 工具并恢复已保存的闹钟
++    TimerManager::GetInstance().Initialize();
++
++    // 温湿度传感器屏幕显示（右下角，不干扰现有 UI）
++    if (auto* env = static_cast<Sht3xSensor*>(board.GetEnvSensor()); env != nullptr) {
++        SensorDisplay::GetInstance().Initialize(env);
++    }
++
+     // Set network event callback for UI updates and network state handling
+     board.SetNetworkEventCallback([this](NetworkEvent event, const std::string& data) {
+         auto display = Board::GetInstance().GetDisplay();
