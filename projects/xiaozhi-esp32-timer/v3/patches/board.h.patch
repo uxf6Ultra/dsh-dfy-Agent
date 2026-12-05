@@ -1,0 +1,28 @@
+warning: in the working copy of 'E:\xiaomi\xiaozhi-timer-patch\backup\v2_board.h', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'E:\xiaozhi\xiaozhi-esp32-main\main\boards\common\board.h', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\v2_board.h" "b/E:\\xiaozhi\\xiaozhi-esp32-main\\main\\boards\\common\\board.h"
+index ff2c11d..ef87360 100644
+--- "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\v2_board.h"
++++ "b/E:\\xiaozhi\\xiaozhi-esp32-main\\main\\boards\\common\\board.h"
+@@ -7,6 +7,7 @@
+ #include <udp.h>
+ #include <string>
+ #include <functional>
++#include <esp_err.h>
+ #include <network_interface.h>
+ 
+ #include "led/led.h"
+@@ -78,8 +79,11 @@ public:
+     virtual void SetNetworkEventCallback(NetworkEventCallback callback) { (void)callback; }
+     virtual const char* GetNetworkStateIcon() = 0;
+     virtual bool GetBatteryLevel(int &level, bool& charging, bool& discharging);
+-    // 温湿度传感器（SHT3x 等）。默认无此硬件，返回 nullptr。
+-    virtual void* GetEnvSensor() { return nullptr; }
++
++    // 温湿度传感器读取接口。默认无此硬件，返回空 function。
++    // 用 function 而非 void* 是为了类型安全：调用方无需 static_cast，
++    // 换传感器型号时不会因类型不匹配而静默崩溃。
++    virtual std::function<esp_err_t(float&, float&)> GetEnvReader() { return nullptr; }
+     virtual std::string GetSystemInfoJson();
+     virtual void SetPowerSaveLevel(PowerSaveLevel level) = 0;
+     virtual std::string GetBoardJson() = 0;

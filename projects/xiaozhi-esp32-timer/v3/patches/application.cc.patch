@@ -1,0 +1,87 @@
+warning: in the working copy of 'E:\xiaomi\xiaozhi-timer-patch\backup\main_application.cc', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'E:\xiaozhi\xiaozhi-esp32-main\main\application.cc', LF will be replaced by CRLF the next time Git touches it
+diff --git "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\main_application.cc" "b/E:\\xiaozhi\\xiaozhi-esp32-main\\main\\application.cc"
+index 31de205..242f2a2 100644
+--- "a/E:\\xiaomi\\xiaozhi-timer-patch\\backup\\main_application.cc"
++++ "b/E:\\xiaozhi\\xiaozhi-esp32-main\\main\\application.cc"
+@@ -10,6 +10,9 @@
+ #include "settings.h"
+ #include "system_info.h"
+ #include "text_glyph_payload.h"
++#include "timer/timer_manager.h"
++#include "sensors/sensor_display.h"
++#include "sensors/dht11_sensor.h"
+ #include "websocket_protocol.h"
+ 
+ #include <driver/gpio.h>
+@@ -106,6 +109,14 @@ void Application::Initialize() {
+     mcp_server.AddCommonTools();
+     mcp_server.AddUserOnlyTools();
+ 
++    // 计时 / 倒计时 / 闹钟：注册 MCP 工具并恢复已保存的闹钟
++    TimerManager::GetInstance().Initialize();
++
++    // 温湿度传感器屏幕显示（右上角，不遮挡任何文字）
++    if (auto reader = board.GetEnvReader(); reader != nullptr) {
++        SensorDisplay::GetInstance().Initialize(reader);
++    }
++
+     // Set network event callback for UI updates and network state handling
+     board.SetNetworkEventCallback([this](NetworkEvent event, const std::string& data) {
+         auto display = Board::GetInstance().GetDisplay();
+@@ -1264,6 +1275,55 @@ bool Application::UpgradeFirmware(const std::string& url, const std::string& ver
+     }
+ }
+ 
++void Application::AskAi(const std::string& text) {
++    if (!protocol_) {
++        ESP_LOGW(TAG, "AskAi ignored: protocol not ready");
++        return;
++    }
++
++    auto state = GetDeviceState();
++    // 只在本机空闲时发起，避免打断正在进行的对话
++    if (state != kDeviceStateIdle) {
++        ESP_LOGW(TAG, "AskAi ignored: device busy (state=%d)", (int)state);
++        return;
++    }
++
++    Schedule([this, text]() {
++        if (GetDeviceState() != kDeviceStateIdle) {
++            return;
++        }
++
++        auto& board = Board::GetInstance();
++        board.SetPowerSaveLevel(PowerSaveLevel::PERFORMANCE);
++
++        if (!SetDeviceState(kDeviceStateConnecting)) {
++            return;
++        }
++
++        if (!protocol_->IsAudioChannelOpened()) {
++            if (!protocol_->OpenAudioChannel()) {
++                SetDeviceState(kDeviceStateIdle);
++                return;
++            }
++        }
++
++        ESP_LOGI(TAG, "AskAi: %s", text.c_str());
++
++        // 关键：用 listen/detect 把文本交给服务器。
++        // 服务器会把这段文本当作"用户说的话"送进 LLM，
++        // 然后把回复以 TTS 音频下发，效果等同于正常语音提问。
++        // 用 SendAskText（cJSON 构造）而非拼字符串，避免引号破坏协议。
++        if (text.empty()) {
++            protocol_->SendWakeWordDetected(audio_service_.GetLastWakeWord());
++        } else {
++            protocol_->SendAskText(text);
++        }
++
++        play_popup_on_listening_ = true;
++        SetListeningMode(GetDefaultListeningMode());
++    });
++}
++
+ void Application::WakeWordInvoke(const std::string& wake_word) {
+     if (!protocol_) {
+         return;

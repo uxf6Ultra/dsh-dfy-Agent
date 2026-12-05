@@ -1,0 +1,13 @@
+{
+    "type": "bread-compact-wifi-uxf",
+    "manufacturer": "uxf6Ultra",
+    "target": "esp32s3",
+    "builds": [
+        {
+            "name": "bread-compact-wifi-uxf",
+            "sdkconfig_append": [
+                "CONFIG_OLED_SSD1306_128X64=y"
+            ]
+        }
+    ]
+}
