@@ -2,6 +2,23 @@
 
 > 记录 `docs/usage-spec` 分支上每次版本变动。最新版本在最上方。
 
+## v1.2 — 2026-12-05
+
+### 变更内容
+- 新增项目分支 `projects/xiaozhi-esp32-timer/v1`：小智 ESP32 固件计时/倒计时/闹钟改造备份。
+- 首次将**可烧录固件产物**纳入仓库备份（此前仅存源码类项目）。
+- 备份内容：固件 6 个二进制（3.04 MB）+ 新增源码 + 4 个补丁 + SHA256 校验清单。
+
+### 操作记录
+- 从 `docs/usage-spec` 切出 `projects/xiaozhi-esp32-timer/v1` 分支。
+- 建立 `firmware/`、`source/`、`patches/`、`docs/` 四层结构。
+- 补丁使用 `git diff --no-index` 生成标准 unified diff。
+- 提交 `069623e`，已推送至 origin。
+
+### 备注
+- 固件未在硬件实测，首次烧录后需验证。
+- 新建板型 `bread-compact-wifi-uxf` 用于规避官方 OTA 覆盖。
+
 ## v1.1 — 2026-10-27
 
 ### 变更内容
